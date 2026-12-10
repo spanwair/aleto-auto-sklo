@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 const { ...props } = Astro.props;
 import Intersecting from "@components/common/Intersecting.vue";
 import { t } from "@util/translate";
@@ -35,7 +36,7 @@ const isSvg = !isPixelBasedImage(ext);
         aria-label={t("enlarge_image")}
       >
         <img
-          src={props.src}
+          src={asset(props.src)}
           alt={imgAlt}
           loading="lazy"
           class="h-auto w-full rounded"
@@ -44,4 +45,4 @@ const isSvg = !isPixelBasedImage(ext);
     </Intersecting>
   )
 }
-{isSvg && <img {...props} alt={imgAlt} />}
+{isSvg && <img {...props} src={asset(props.src)} alt={imgAlt} />}

@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import FormattedDate from "../FormattedDate.astro";
 import ItemFilter from "@components/navigation/ItemFilter.astro";
 import ProductPrice from "@components/shop/ProductPrice.astro";
@@ -19,7 +20,7 @@ const animation = `hero_${animate ? content.slug : Math.random()}`;
     {
       content.data.thumbnail && (
         <img
-          src={content.data.thumbnail}
+          src={asset(content.data.thumbnail)}
           alt={content.data.title}
           loading="lazy"
           class="fade-in aspect-square h-full w-full object-cover"

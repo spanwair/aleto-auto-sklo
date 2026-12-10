@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import BaseLayout from "./BaseLayout.astro";
 import ItemFilter from "@components/navigation/ItemFilter.astro";
 import FormattedDate from "@components/FormattedDate.astro";
@@ -48,7 +49,7 @@ const hasBlocks = blocks && blocks.length > 0;
         {
           thumbnail && (
             <img
-              src={thumbnail}
+              src={asset(thumbnail)}
               alt={title}
               loading="eager"
               class="z-0 h-full w-full object-cover sm:h-screen"

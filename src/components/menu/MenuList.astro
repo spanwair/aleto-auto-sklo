@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import { formatPrice } from "@util/toLocale";
 import Intersecting from "@components/common/Intersecting.vue";
 import { marked } from "marked";
@@ -43,7 +44,7 @@ const { categories } = Astro.props;
                     >
                       <div class="overflow-hidden rounded-md">
                         <img
-                          src={item.thumbnail}
+                          src={asset(item.thumbnail)}
                           alt={item.title}
                           loading="lazy"
                           class="aspect-[5/4] h-auto w-full object-cover"

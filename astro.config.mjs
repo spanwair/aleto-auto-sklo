@@ -23,7 +23,7 @@ const m2dxOptions = {
 // https://astro.build/config
 export default defineConfig({
   output: "static", // Ensure static site generation (SSG)
-  site: "https://aleto-autoskla.cz", // Update with actual domain when available
+  site: "https://aletoautoskloservis.cz",
   integrations: [
     icon(),
     mdx({}),

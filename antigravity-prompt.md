@@ -2,7 +2,7 @@
 
 ## System Initialization Request
 
-Create a multi-agent workflow system for building production-ready Astro landing pages using the Nebulix template. This system should handle projects from initial client information to deployed website.
+Create a multi-agent workflow system for building production-ready Astro landing pages using the AletoAutoskloService template. This system should handle projects from initial client information to deployed website.
 
 ---
 
@@ -268,7 +268,7 @@ INPUT FROM: /output/planning/
 - site-structure.json
 
 INITIALIZE:
-1. Astro project based on Nebulix template OR from scratch
+1. Astro project based on AletoAutoskloService template OR from scratch
 2. Configure astro.config.mjs with integrations:
    - @astrojs/tailwind
    - @astrojs/sitemap

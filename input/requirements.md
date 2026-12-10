@@ -115,7 +115,7 @@ Detailed descriptions of all 6 services with sections for each
 
 ### Framework & Tools
 
-- **Framework:** Astro 4.x with Nebulix template
+- **Framework:** Astro 4.x with AletoAutoskloService template
 - **Styling:** Tailwind CSS
 - **Forms:** Web3Forms for contact form
 - **Analytics:** Google Analytics or Plausible

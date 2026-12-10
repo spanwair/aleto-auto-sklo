@@ -135,7 +135,7 @@ Template for `input/requirements.md`:
 - [ ] Newsletter service (specify: Mailchimp, ConvertKit, etc.)
 
 ## Technical Requirements
-- Framework: Astro with Nebulix template
+- Framework: Astro with AletoAutoskloService template
 - Styling: Tailwind CSS
 - Hosting: [Netlify / Vercel / Cloudflare Pages]
 - Domain: [if available, specify]
@@ -301,7 +301,7 @@ OUTPUT: Feature Descriptions
 **Agent 3: Astro Structure** (Next 5 minutes)
 ```
 ACTIONS:
-✓ Cloned Nebulix template
+✓ Cloned AletoAutoskloService template
 ✓ Configured astro.config.mjs with integrations
 ✓ Set up Tailwind with custom colors from brand
 ✓ Created content collections structure

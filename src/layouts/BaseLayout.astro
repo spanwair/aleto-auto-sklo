@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import { getEntry } from "astro:content";
 import { marked } from "marked";
 import BaseHead from "@components/BaseHead.astro";
@@ -77,7 +78,7 @@ const contact = await getEntry("config", "contact");
       }
       <img
         slot="image"
-        src={contact.data.form.thumbnail}
+        src={asset(contact.data.form.thumbnail)}
         alt="contact"
         loading="lazy"
         class="h-full w-full object-cover"

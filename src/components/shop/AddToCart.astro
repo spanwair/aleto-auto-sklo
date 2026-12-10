@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
 import ProductPrice from "./ProductPrice.vue";
@@ -24,7 +25,7 @@ const {
 const bas_url = import.meta.env.SHOP_SLUG;
 const productPrice = offer_price > 0 ? offer_price : price;
 // Use thumbnail directly - Snipcart will handle the image
-const thumb = thumbnail;
+const thumb = asset(thumbnail);
 let customOption = {};
 /* SET ALL PRODUCT OPTIONS */
 if (is_digital) {

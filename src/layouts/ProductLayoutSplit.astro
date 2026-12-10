@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import BaseLayout from "./BaseLayout.astro";
 import ProductVariationImageWrap from "@components/shop/ProductVariationImageWrap.vue";
 import Block from "@components/block/Block.astro";
@@ -45,7 +46,7 @@ const hasBlocks = blocks && blocks.length > 0;
         {
           thumbnail && (
             <img
-              src={thumbnail}
+              src={asset(thumbnail)}
               alt={title}
               loading="eager"
               class="surface-base z-0 col-start-1 row-start-1 h-full w-full"
@@ -58,7 +59,7 @@ const hasBlocks = blocks && blocks.length > 0;
             variation_images.map((image, index) => (
               <ProductVariationImageWrap client:idle id={image.id}>
                 <img
-                  src={image.thumbnail}
+                  src={asset(image.thumbnail)}
                   alt={image.label || "title"}
                   loading="eager"
                   class="surface-base z-0 h-full w-full sm:h-screen"
@@ -79,7 +80,7 @@ const hasBlocks = blocks && blocks.length > 0;
           transition:name={getImageTransitionName(thumbnail)}
         >
           <img
-            src={thumbnail}
+            src={asset(thumbnail)}
             alt={title}
             loading="eager"
             class="z-10 h-[120px] w-[120px] object-cover"
@@ -104,7 +105,7 @@ const hasBlocks = blocks && blocks.length > 0;
                 }`}
               >
                 <img
-                  src={image.thumbnail}
+                  src={asset(image.thumbnail)}
                   alt={image.label || "title"}
                   loading="eager"
                   class="z-10 h-[120px] w-[120px] object-cover"

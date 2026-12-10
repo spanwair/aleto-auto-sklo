@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
 import Intersecting from "@components/common/Intersecting.vue";
@@ -44,7 +45,7 @@ if (container === "sm")
           >
             <div class="transition-transform duration-1000 ease-in group-hover:scale-110 group-hover:duration-[2s]">
               <img
-                src={image.image}
+                src={asset(image.image)}
                 alt={image.title}
                 loading="lazy"
                 class={`h-auto w-full ${aspect ? `aspect-[${aspect}]` : "aspect-square"} rounded object-cover`}

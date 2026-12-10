@@ -140,7 +140,7 @@ You are configuring a multi-agent workflow system for building professional Astr
 **Role:** Set up Astro project structure and configuration
 
 ### Responsibilities:
-- Initialize Nebulix template or create from scratch
+- Initialize AletoAutoskloService template or create from scratch
 - Configure Astro settings (astro.config.mjs)
 - Set up content collections
 - Configure integrations (Tailwind, MDX, Sitemap, etc.)
@@ -828,7 +828,7 @@ INPUT FILES:
 - Review feature requirements from `project-context.json`
 
 YOUR TASKS:
-1. Initialize Astro project with Nebulix template or from scratch
+1. Initialize Astro project with AletoAutoskloService template or from scratch
 2. Set up proper folder structure
 3. Configure astro.config.mjs with required integrations:
    - @astrojs/tailwind
@@ -1079,7 +1079,7 @@ Once QA passes, the Deployment Agent will:
 1. **Reuse agents as-is** - The agents are designed to work with any Astro landing page
 2. **Customize per project** - Adjust prompts in `project-context.json` for specific needs
 3. **Add new skills** - Create skill modules and reference them in agent prompts
-4. **Template variations** - Switch from Nebulix to other Astro templates by updating Structure Agent
+4. **Template variations** - Switch from AletoAutoskloService to other Astro templates by updating Structure Agent
 
 ### Creating Custom Variants:
 ```javascript

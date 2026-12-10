@@ -1,4 +1,5 @@
 ---
+import { asset } from "@util/assets";
 import { formatPrice } from "@util/toLocale";
 import VariationButton from "./VariationButton.vue";
 import VariationInput from "./VariationInput.vue";
@@ -54,7 +55,7 @@ const optionsArr = variations.map((option, index) => {
                 {opt.thumbnail && option.show_images && (
                   <div class="transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105">
                     <img
-                      src={opt.thumbnail}
+                      src={asset(opt.thumbnail)}
                       alt={opt.label}
                       loading="lazy"
                       class="fade-in z-0 h-[70px] w-[70px] overflow-hidden rounded-md object-cover"
