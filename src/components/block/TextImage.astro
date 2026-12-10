@@ -1,5 +1,6 @@
 ---
 import { asset } from "@util/assets";
+import { getImageUrl, getImageTransitionName } from "@util/helpers";
 import { Icon } from "astro-icon/components";
 import { marked } from "marked";
 import Intersecting from "@components/common/Intersecting.vue";
@@ -61,14 +62,19 @@ const animation = `image_${animate ? imageName : Math.random()}`;
         images && images.length > 0 ? (
           <div class="grid grid-cols-2 gap-4">
             {images.slice(0, 4).map((img, idx) => (
-              <div class="overflow-hidden rounded-xl shadow-lg transition-transform duration-500 hover:scale-105">
+              <a
+                href={getImageUrl(img.image || img)}
+                aria-label={t("enlarge_image")}
+                transition:name={getImageTransitionName(img.image || img)}
+                class="block overflow-hidden rounded-xl shadow-lg transition-transform duration-500 hover:scale-105"
+              >
                 <img
                   src={asset(img.image || img)}
                   alt={`${title} detail ${idx + 1}`}
                   loading="lazy"
                   class="aspect-square h-auto w-full object-cover"
                 />
-              </div>
+              </a>
             ))}
           </div>
         ) : (

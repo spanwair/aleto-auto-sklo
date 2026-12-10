@@ -1,10 +1,17 @@
 ---
-import { asset } from "@util/assets";
+import { asset, folderImages } from "@util/assets";
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
 import Intersecting from "@components/common/Intersecting.vue";
 import { getImageUrl, getImageTransitionName } from "@util/helpers";
-const { title, images, container, aspect, animate } = Astro.props;
+const { title, folder, container, aspect, animate } = Astro.props;
+// A folder gallery needs no list: the viewer already browses the whole folder
+const images = folder
+  ? folderImages(folder).map((image, index) => ({
+      image,
+      title: `Fotka ${index + 1}`,
+    }))
+  : Astro.props.images;
 const getAnimation = (image) => {
   return animate
     ? getImageTransitionName(image.image)
@@ -39,9 +46,11 @@ if (container === "sm")
             transition:name={getAnimation(image)}
             style={`--animation-delay: ${(index + 1) * 150}ms`}
             class="fade-up  group relative overflow-hidden rounded-md"
-            href={`${getImageUrl(
-              image.image,
-            )}?index=${index}&gallery=${gallery.join(",")}`}
+            href={
+              folder
+                ? getImageUrl(image.image)
+                : `${getImageUrl(image.image)}?index=${index}&gallery=${gallery.join(",")}`
+            }
           >
             <div class="transition-transform duration-1000 ease-in group-hover:scale-110 group-hover:duration-[2s]">
               <img

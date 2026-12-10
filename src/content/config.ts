@@ -17,6 +17,7 @@ const blocks = z
 			products: z.array(z.string()).optional(),
 			categories: z.array(z.string()).optional(),
 			component: z.string(),
+			folder: z.string().optional(),
 			reverse: z.boolean().optional(),
 			title: z.string().optional(),
 			thumbnail: z.string().optional(),

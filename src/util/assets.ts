@@ -21,3 +21,12 @@ export function asset(path?: string | null): string | undefined {
   if (!image) throw new Error(`Missing image: ${path}`);
   return image.src;
 }
+
+/** Content paths of all images directly in `src/assets/<folder>/`. */
+export function folderImages(folder: string): string[] {
+  const prefix = `/src/assets/${folder}/`;
+  return Object.keys(assetImages)
+    .filter((path) => path.startsWith(prefix))
+    .filter((path) => !path.slice(prefix.length).includes("/"))
+    .sort();
+}
