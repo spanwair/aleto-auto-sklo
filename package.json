@@ -1,5 +1,10 @@
 {
   "name": "aletoautoskloservice",
+  "allowScripts": {
+    "esbuild": true,
+    "sharp": true,
+    "vue-demi": true
+  },
   "type": "module",
   "license": "CC BY-ND 4.0",
   "version": "0.1.9",

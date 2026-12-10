@@ -3,14 +3,14 @@
 </template>
 
 <script setup>
-import { watch, ref, onMounted } from "vue";
-import { useWindowSize } from "@vueuse/core";
+import { onMounted } from "vue";
 import { useDebounceFn } from "@vueuse/core";
 import { showContact } from "@src/store";
-const { width } = useWindowSize();
-const shown = ref(false);
+import { printConsoleArt } from "@util/consoleArt";
 
 onMounted(() => {
+  printConsoleArt();
+
   const root = document.documentElement;
   const html = document.getElementsByTagName("html")[0];
   const start = new Date().getTime();
@@ -90,23 +90,5 @@ onMounted(() => {
       showContact.set(true);
     });
   });
-});
-/* CREDITS, PLEASE LEAVE THIS IN PLACE */
-watch(width, (val) => {
-  if (!shown.value) {
-    console.log(
-      "%c ♻️🔋+ 🧠👷🏽+ 🗜 = 🚀🍃🌐" +
-        "\n%cThis site has a low carbon footprint " +
-        "\n%c🪙CREDITS:" +
-        "\n%cTheme based on AletoAutoskloService 🌌" +
-        "\n%cby: https://unfolding.io",
-      "font-family:Verdana; font-size: 20px; color: #2A4D47; font-weight:bold; padding: 5px 0; opacity: 0.5; ",
-      "font-family:Verdana; font-size: 25px; color: #2A4D47; font-weight:bold; padding: 5px 0; ",
-      "font-family:Verdana; font-size:16px; color: #2A4D47; font-weight:bold;  padding: 5px 0; ",
-      "font-family:Verdana; font-size:12px; color: #2A4D47; padding: 2px 0; ",
-      "font-family:Verdana; font-size:12px; color: #2A4D47; padding: 2px 0; ",
-    );
-    shown.value = true;
-  }
 });
 </script>

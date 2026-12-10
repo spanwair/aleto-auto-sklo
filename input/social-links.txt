@@ -20,7 +20,7 @@ https://www.tiktok.com/@aleto.servis
   
 
 ### Email
-aletosutosklo@seznam.cz
+aletoautosklo@seznam.cz
 
 ### Location
 Ochoz u Konice, Czech Republic
@@ -38,7 +38,7 @@ Ochoz u Konice, Czech Republic
 
 ## Email Link
 ```html
-<a href="mailto:aletosutosklo@seznam.cz">aletosutosklo@seznam.cz</a>
+<a href="mailto:aletoautosklo@seznam.cz">aletoautosklo@seznam.cz</a>
 ```
 
 ## Map/Directions Link
@@ -51,7 +51,7 @@ Ochoz u Konice, Czech Republic
 ## Contact Form Setup
 
 **Send confirmation to:**
-- aletosutosklo@seznam.cz
+- aletoautosklo@seznam.cz
 
 **Form notifications should include:**
 - Customer name
