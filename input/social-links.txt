@@ -14,12 +14,10 @@ https://www.tiktok.com/@aleto.servis
 
 ## Contact Information
 
-### Primary Phone Numbers
-- **Mobile 1:** 731 409 899
+### Primary Phone Number
+- **Mobile:** 731 409 899
   - Format for click-to-call: tel:+420731409899
   
-- **Mobile 2:** 608 102 471
-  - Format for click-to-call: tel:+420608102471
 
 ### Email
 aletosutosklo@seznam.cz
@@ -36,7 +34,6 @@ Ochoz u Konice, Czech Republic
 ## Click-to-Call Links (Mobile)
 ```html
 <a href="tel:+420731409899">731 409 899</a>
-<a href="tel:+420608102471">608 102 471</a>
 ```
 
 ## Email Link

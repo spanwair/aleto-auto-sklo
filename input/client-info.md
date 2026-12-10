@@ -115,8 +115,7 @@ Our unique selling point is our **mobile auto glass replacement service** - cust
 
 ## Contact Information
 
-- **Phone 1:** 731 409 899
-- **Phone 2:** 608 102 471
+- **Phone:** 731 409 899
 - **Email:** aletosutosklo@seznam.cz
 - **Location:** Ochoz u Konice (GPS: 49.5981017N, 16.9170522E)
 

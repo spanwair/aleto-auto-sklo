@@ -55,7 +55,7 @@ The multi-agent system will:
 
 - **Location:** Ochoz u Konice, Czech Republic
 - **GPS:** 49.5981017N, 16.9170522E
-- **Phones:** 731 409 899 / 608 102 471
+- **Phone:** 731 409 899
 - **Email:** aletosutosklo@seznam.cz
 
 ### Services:
@@ -123,7 +123,7 @@ After workflow completion:
 
 If you need more information:
 
-- **Phone:** 731 409 899 or 608 102 471
+- **Phone:** 731 409 899
 - **Email:** aletosutosklo@seznam.cz
 
 ## ✅ Pre-Flight Checklist

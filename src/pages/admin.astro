@@ -16,7 +16,7 @@ const url = Astro.site;
 const config = {
   locale: lang,
   site_url: url,
-  logo_url: "/logo.svg",
+  logo_url: "/favicon.svg",
   local_backend: true,
   backend: {
     name: "test-repo",
@@ -37,6 +37,7 @@ const config = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>AletoAutoskloService Admin | by unfolding.io</title>
     <link
       rel="stylesheet"

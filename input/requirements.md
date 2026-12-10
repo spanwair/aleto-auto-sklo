@@ -43,7 +43,7 @@ Build a modern, mobile-first Astro landing page for ALETO autosklo servis, an au
 
 - **Emergency Banner**
   - "Prasklé sklo? Zavoláme hned!" (Cracked glass? Call now!)
-  - Mobile: 731 409 899 | 608 102 471
+  - Mobile: 731 409 899
 
 - **Services Grid** (6 services)
   1. Auto Glass (Autoskla) - FEATURED SERVICE
@@ -183,7 +183,7 @@ Fields:
 
 ### Call-to-Actions
 
-- **Primary:** "Zavolat nyní" - 731 409 899 / 608 102 471
+- **Primary:** "Zavolat nyní" - 731 409 899
 - **Secondary:** "Objednat se online"
 
 ### SEO Keywords (Czech)
