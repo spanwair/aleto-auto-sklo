@@ -1,29 +1,19 @@
 ---
-import { asset } from "@util/assets";
-import { getEntry } from "astro:content";
-import { marked } from "marked";
 import BaseHead from "@components/BaseHead.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Init from "@components/common/Init.vue";
-import SnipCart from "@components/shop/SnipCartInit.vue";
-import ContactDialog from "@components/common/ContactDialog.vue";
 import { Icon } from "astro-icon/components";
 import { t } from "@util/translate";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/inter-tight/wght-italic.css";
 
 const lang = import.meta.env.WEBSITE_LANGUAGE;
-const currency = import.meta.env.CURRENCY;
-const snipcartKey = import.meta.env.SNIPCART_KEY;
 const { title, description, pageClass, thumbnail, og_image } = Astro.props;
-const navigation = await getEntry("config", "navigation");
-const about = await getEntry("config", "about");
-const contact = await getEntry("config", "contact");
 ---
 
 <!doctype html>
-<html lang={lang} data-currency={currency}>
+<html lang={lang}>
   <head>
     <BaseHead
       title={title}
@@ -32,22 +22,7 @@ const contact = await getEntry("config", "contact");
     />
   </head>
   <body class={`surface-base ${pageClass || ""}`}>
-    {
-      snipcartKey && (
-        <SnipCart
-          transition:persist
-          transition:name="snipcart-base"
-          snipcartKey={snipcartKey}
-          client:idle
-        />
-      )
-    }
-    <Header
-      title={title}
-      menu={navigation.data.main_menu}
-      social={contact.data.social}
-      about={about.data}
-    />
+    <Header />
     <main>
       <slot />
     </main>
@@ -66,25 +41,6 @@ const contact = await getEntry("config", "contact");
       </div>
     </Footer>
     <Init client:only="vue" />
-
-    <ContactDialog client:idle contact={contact.data.form}>
-      {
-        contact?.data?.form?.intro && (
-          <div
-            set:html={marked.parse(contact.data.form.intro)}
-            slot="content"
-          />
-        )
-      }
-      <img
-        slot="image"
-        src={asset(contact.data.form.thumbnail)}
-        alt="contact"
-        loading="lazy"
-        class="h-full w-full object-cover"
-      />
-      <Icon name="close" class="w-6" />
-    </ContactDialog>
 
     <script is:inline>
       if (typeof document !== "undefined") {

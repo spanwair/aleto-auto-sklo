@@ -24,7 +24,8 @@ const {
 } = Astro.props;
 
 const { slug } = Astro.params;
-const pageTitle = `${title} ${filter ? `#${filter}` : ""}`;
+const pageTitle =
+  Astro.props.seo_title || `${title}${filter ? ` #${filter}` : ""}`;
 const hasBlocks = blocks && blocks.length > 0;
 ---
 

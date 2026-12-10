@@ -2,6 +2,7 @@
 import { asset } from "@util/assets";
 import { getEntry } from "astro:content";
 import { ViewTransitions } from "astro:transitions";
+import { business, isIndexable } from "@util/seo";
 import "../styles/global.css";
 
 const { data } = await getEntry("config", "about");
@@ -22,7 +23,56 @@ const searchImage = asset(thumbnail) || null;
 const socialImage = new URL(asset(thumbnail || defaultShareImage), Astro.site)
   .href;
 
-const pageTitle = `${title} | ${data.sitename}`;
+// Search titles already name the business
+const pageTitle = title.includes("ALETO")
+  ? title
+  : `${title} | ${data.sitename}`;
+const indexable = isIndexable(Astro.url.pathname);
+
+// Business details for the search result panel and maps
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "@id": new URL("/#business", Astro.site).href,
+  name: business.name,
+  alternateName: business.alternateName,
+  url: new URL("/", Astro.site).href,
+  image: new URL(asset(defaultShareImage), Astro.site).href,
+  logo: new URL("/favicon.svg", Astro.site).href,
+  telephone: business.telephone,
+  email: business.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.streetAddress,
+    addressLocality: business.addressLocality,
+    addressRegion: "Olomoucký kraj",
+    addressCountry: "CZ",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: business.latitude,
+    longitude: business.longitude,
+  },
+  areaServed: business.areaServed.map((name) => ({ "@type": "City", name })),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "16:00",
+  },
+  makesOffer: [
+    "Výměna autoskel",
+    "Oprava autoskel",
+    "Mobilní výměna autoskel",
+    "Pneuservis",
+    "Servis vozidel",
+    "Diagnostika",
+  ].map((name) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name },
+  })),
+  sameAs: business.sameAs,
+};
 ---
 
 <!-- Global Metadata -->
@@ -38,6 +88,16 @@ const pageTitle = `${title} | ${data.sitename}`;
 <title>{pageTitle}</title>
 <meta name="title" content={pageTitle} />
 <meta name="description" content={description} />
+{!indexable && <meta name="robots" content="noindex, follow" />}
+{
+  indexable && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  )
+}
 {
   searchImage && (
     <meta
@@ -50,15 +110,17 @@ const pageTitle = `${title} | ${data.sitename}`;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:site_name" content={business.name} />
 <meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
+<meta property="twitter:title" content={pageTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={socialImage} />
 

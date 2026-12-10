@@ -11,7 +11,7 @@ const hasBlocks = blocks && blocks.length > 0;
 ---
 
 <BaseLayout
-  {title}
+  title={Astro.props.seo_title || title}
   {description}
   pageClass={style.page_class}
   {thumbnail}
@@ -31,6 +31,8 @@ const hasBlocks = blocks && blocks.length > 0;
       </HeroImage>
     )
   }
+
+  {!style.hero_template && <h1 class="sr-only">{title}</h1>}
 
   <div class="relative z-10 w-full" id="more">
     <div

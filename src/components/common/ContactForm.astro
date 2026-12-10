@@ -55,7 +55,7 @@ const WEB3FORMS_KEY = "d1896c5f-15f7-499e-8f5a-f1100b6b1c76";
         id="phone"
         name="phone"
         required
-        pattern="[0-9\s\+\-\(\)]+"
+        pattern={String.raw`[0-9\s\+\-\(\)]+`}
         class="w-full rounded-md border border-gray-300 px-4 py-2 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary dark:border-gray-600 dark:bg-gray-800"
         placeholder="Váš telefon"
       />

@@ -9,7 +9,7 @@ const { title, folder, container, aspect, animate } = Astro.props;
 const images = folder
   ? folderImages(folder).map((image, index) => ({
       image,
-      title: `Fotka ${index + 1}`,
+      title: `Výměna autoskel a servis vozidel ALETO, fotka ${index + 1}`,
     }))
   : Astro.props.images;
 const getAnimation = (image) => {

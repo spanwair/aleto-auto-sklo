@@ -5,7 +5,6 @@
 <script setup>
 import { onMounted } from "vue";
 import { useDebounceFn } from "@vueuse/core";
-import { showContact } from "@src/store";
 import { printConsoleArt } from "@util/consoleArt";
 
 onMounted(() => {
@@ -82,13 +81,5 @@ onMounted(() => {
     });
   }
 
-  /* CONTACT FORM */
-  const contactButtons = document.querySelectorAll("[href='#contact']");
-  contactButtons.forEach((el) => {
-    el.addEventListener("click", (e) => {
-      e.preventDefault();
-      showContact.set(true);
-    });
-  });
 });
 </script>

@@ -1,13 +1,9 @@
 ---
 /* STATIC CMS ADMIN PAGE */
-import { menu, page, settings, post, project, product } from "@cms/index.mjs";
+import { page, settings } from "@cms/index.mjs";
 import logo from "@icons/logo.svg";
-import newsIcon from "@icons/news.svg";
 import pageIcon from "@icons/page.svg";
-import menuIcon from "@icons/menu.svg";
 import settingsIcon from "@icons/settings.svg";
-import portfolioIcon from "@icons/portfolio.svg";
-import shopIcon from "@icons/shop.svg";
 const staticCmsVersion = "3.4.5";
 
 const lang = import.meta.env.WEBSITE_LANGUAGE;
@@ -28,7 +24,7 @@ const config = {
     max_file_size: 2012000,
     folder_support: true,
   },
-  collections: [page, post, project, product, menu, settings],
+  collections: [page, settings],
 };
 ---
 
@@ -36,6 +32,7 @@ const config = {
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>AletoAutoskloService Admin | by unfolding.io</title>
@@ -100,12 +97,8 @@ const config = {
       define:vars={{
         config,
         logo,
-        newsIcon,
         pageIcon,
-        menuIcon,
         settingsIcon,
-        portfolioIcon,
-        shopIcon,
       }}
     >
       window.CMS.init({ config });
@@ -186,12 +179,8 @@ const config = {
       };
       CMS.registerPreviewCard("product", ProductPreviewCard, () => 240);
       CMS.registerIcon("house", () => h("img", { src: logo.src }));
-      CMS.registerIcon("news", () => h("img", { src: newsIcon.src }));
       CMS.registerIcon("page", () => h("img", { src: pageIcon.src }));
-      CMS.registerIcon("menu", () => h("img", { src: menuIcon.src }));
       CMS.registerIcon("settings", () => h("img", { src: settingsIcon.src }));
-      CMS.registerIcon("portfolio", () => h("img", { src: portfolioIcon.src }));
-      CMS.registerIcon("shop", () => h("img", { src: shopIcon.src }));
     </script>
   </body>
 </html>

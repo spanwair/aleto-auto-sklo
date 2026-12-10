@@ -1,12 +1,8 @@
 ---
 import ImageGallery from "./ImageGallery.astro";
 import TextImage from "./TextImage.astro";
-import RecentItems from "./RecentItems.astro";
 import RichText from "./RichText.astro";
 import Features from "./Features.astro";
-import ShopCategories from "./ShopCategories.astro";
-import ShopProducts from "./ShopProducts.astro";
-import PricingTable from "./PricingTable.astro";
 
 // Missing imports
 import GoogleMap from "@components/common/GoogleMap.astro";
@@ -28,12 +24,8 @@ const containerClass = props.container
   <div class={containerClass}>
     {props.component === "ImageGallery" && <ImageGallery {...props} />}
     {props.component === "TextImage" && <TextImage {...props} />}
-    {props.component === "RecentItems" && <RecentItems {...props} />}
     {props.component === "RichText" && <RichText {...props} />}
     {props.component === "Features" && <Features {...props} />}
-    {props.component === "ShopCategories" && <ShopCategories {...props} />}
-    {props.component === "ShopProducts" && <ShopProducts {...props} />}
-    {props.component === "PricingTable" && <PricingTable {...props} />}
 
     <!-- Custom Components -->
     {props.component === "GoogleMap" && <GoogleMap {...props} />}
