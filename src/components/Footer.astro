@@ -1,6 +1,7 @@
 ---
 // Simplified Footer for ALETO autosklo servis
 import { Icon } from "astro-icon/components";
+import GoogleMap from "@components/common/GoogleMap.astro";
 
 const today = new Date();
 ---
@@ -146,13 +147,14 @@ const today = new Date();
                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
             <div class="space-y-1">
-              <span class="block font-medium">Ochoz u Konice</span>
+              <span class="block font-medium">Ochoz 61, u Konice</span>
               <span class="text-xs opacity-60"
                 >GPS: 49.5981017N, 16.9170522E</span
               >
             </div>
           </li>
         </ul>
+        <GoogleMap compact height="180" />
       </div>
 
       <!-- Social Media -->
